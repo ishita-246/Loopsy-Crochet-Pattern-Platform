@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loopsy — Crochet Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blush:    #FFCFD8;
+    --petal:    #FFA6CA;
+    --rose:     #FF9CB4;
+    --berry:    #F47EAB;
+    --deep:     #c45882;
+    --cream:    #fff8f9;
+    --white:    #ffffff;
+    --ink:      #2a1020;
+    --muted:    #7a4060;
+    --card-bg:  rgba(255,255,255,0.72);
+    --radius:   18px;
+    --radius-lg:28px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(255,248,249,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(244,126,171,0.18);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; font-style: italic;
+    color: var(--berry);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--rose); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--berry); }
+  .nav-cta {
+    background: var(--berry); color: #fff;
+    border: none; border-radius: 50px;
+    padding: 9px 22px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--deep); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: grid; place-items: center;
+    overflow: hidden;
+    padding: 60px 40px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 65% 40%, #ffa6ca55 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 70%, #ffcfd880 0%, transparent 55%),
+      radial-gradient(ellipse 40% 50% at 90% 80%, #f47eab33 0%, transparent 50%),
+      linear-gradient(160deg, #fff8f9 0%, #ffe2ec 100%);
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.45; animation: float 8s ease-in-out infinite;
+  }
+  .blob1 { width:520px; height:520px; background:var(--blush); top:-120px; right:-80px; animation-delay: 0s; }
+  .blob2 { width:360px; height:360px; background:var(--petal); bottom:-60px; left:5%; animation-delay: 3s; }
+  .blob3 { width:220px; height:220px; background:var(--rose); top:30%; left:40%; animation-delay: 5s; }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-22px) scale(1.04); }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    text-align: center; max-width: 780px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; color: var(--deep);
+    margin-bottom: 16px; letter-spacing: 0.06em;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900; line-height: 1.02;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--berry);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; color: var(--muted);
+    max-width: 520px; margin: 0 auto 40px; line-height: 1.7;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    display: flex; align-items: center; gap: 0;
+    background: var(--white);
+    border: 2px solid var(--petal);
+    border-radius: 60px;
+    padding: 6px 6px 6px 24px;
+    max-width: 560px; margin: 0 auto 20px;
+    box-shadow: 0 8px 40px rgba(244,126,171,0.18);
+  }
+  .search-wrap input {
+    flex: 1; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--ink);
+    background: transparent;
+  }
+  .search-wrap input::placeholder { color: #c0879e; }
+  .search-filters {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px;
+  }
+  .filter-pill {
+    border: 1.5px solid var(--petal); background: transparent;
+    color: var(--muted); border-radius: 50px;
+    padding: 6px 16px; font-size: 0.78rem; font-weight: 500; cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-pill:hover, .filter-pill.active {
+    background: var(--berry); border-color: var(--berry); color: #fff;
+  }
+  .search-btn {
+    background: var(--berry); color: #fff;
+    border: none; border-radius: 50px;
+    padding: 12px 28px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--deep); }
+
+  /* ── SECTION LAYOUT ── */
+  section { padding: 80px 40px; max-width: 1300px; margin: 0 auto; }
+  .sec-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; font-style: italic;
+    color: var(--berry); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; color: var(--ink);
+    margin-bottom: 40px; line-height: 1.15;
+  }
+  .sec-title span { color: var(--berry); font-style: italic; }
+
+  /* ── FEATURE CARDS (grid) ── */
+  .card-grid { display: grid; gap: 20px; }
+  .card-grid-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .card-grid-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,166,202,0.3);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    transition: transform .25s, box-shadow .25s;
+    backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(244,126,171,0.2);
+  }
+  .card-icon {
+    font-size: 2rem; margin-bottom: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 54px; height: 54px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blush), var(--petal));
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .card-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--berry); color: #fff;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* ── VIDEO TUTORIALS ── */
+  .tutorial-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .tut-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 4px 20px rgba(244,126,171,0.1);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .tut-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(244,126,171,0.22); }
+  .tut-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    transition: transform .2s;
+  }
+  .tut-card:hover .play-btn { transform: scale(1.1); }
+  .tut-level {
+    position: absolute; bottom: 10px; left: 12px;
+    background: rgba(42,16,32,0.7);
+    color: #fff; font-size: 0.72rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .tut-body { padding: 18px; }
+  .tut-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .tut-meta { font-size: 0.8rem; color: var(--muted); }
+  .tut-meta span { margin-right: 12px; }
+
+  /* ── WRITTEN TUTORIAL / MEASUREMENTS ── */
+  .measure-demo {
+    background: linear-gradient(135deg, var(--blush) 0%, var(--white) 60%);
+    border: 1.5px solid var(--petal);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    align-items: start;
+  }
+  @media(max-width:700px){ .measure-demo { grid-template-columns: 1fr; } }
+  .measure-controls h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 800; margin-bottom: 20px;
+  }
+  .control-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .control-row label {
+    font-size: 0.82rem; font-weight: 600; color: var(--muted);
+    min-width: 120px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .control-row input[type=range] {
+    flex: 1; accent-color: var(--berry); min-width: 100px;
+  }
+  .control-row .val {
+    font-weight: 700; color: var(--berry);
+    min-width: 60px; font-size: 1rem;
+  }
+  .unit-toggle {
+    display: flex; gap: 8px; margin-bottom: 24px;
+  }
+  .unit-btn {
+    border: 1.5px solid var(--petal); background: transparent;
+    color: var(--muted); border-radius: 8px;
+    padding: 6px 18px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .unit-btn.active { background: var(--berry); border-color: var(--berry); color: #fff; }
+
+  .pattern-preview {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    line-height: 1.9; color: var(--ink);
+    border: 1px solid rgba(255,166,202,0.3);
+  }
+  .pattern-preview h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    font-weight: 800; margin-bottom: 14px; color: var(--berry);
+  }
+  .pattern-preview .stitch { color: var(--deep); font-weight: 700; }
+  .pattern-preview .measure { color: var(--berry); font-weight: 700; }
+
+  /* ── AI PICTURE TO TUTORIAL ── */
+  .ai-upload {
+    background: linear-gradient(135deg, var(--berry) 0%, var(--deep) 100%);
+    border-radius: var(--radius-lg);
+    padding: 60px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+    align-items: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .ai-upload::before {
+    content: '';
+    position: absolute; width: 400px; height: 400px;
+    background: rgba(255,255,255,0.06); border-radius: 50%;
+    top: -150px; right: -100px;
+  }
+  @media(max-width:700px){ .ai-upload { grid-template-columns: 1fr; } }
+  .ai-upload h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 800; margin-bottom: 14px;
+  }
+  .ai-upload p { font-size: 0.95rem; opacity: 0.85; line-height: 1.7; margin-bottom: 24px; }
+  .upload-zone {
+    border: 2px dashed rgba(255,255,255,0.5);
+    border-radius: var(--radius);
+    padding: 40px; text-align: center;
+    cursor: pointer; transition: border-color .2s, background .2s;
+    position: relative; z-index: 1;
+  }
+  .upload-zone:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .upload-zone .icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .upload-zone p { font-size: 0.88rem; opacity: 0.8; margin: 0; }
+  .upload-zone strong { display: block; font-size: 1rem; margin-bottom: 6px; }
+  .ai-steps {
+    display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1;
+  }
+  .ai-step {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .ai-step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .ai-step-text strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+  .ai-step-text span { font-size: 0.8rem; opacity: 0.75; }
+
+  /* ── MARKETPLACE ── */
+  .market-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(244,126,171,0.1);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(244,126,171,0.22); }
+  .product-img {
+    width: 100%; aspect-ratio: 1/1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .p1 { background: linear-gradient(135deg, #ffcfd8, #ffa6ca); }
+  .p2 { background: linear-gradient(135deg, #ffa6ca, #ff9cb4); }
+  .p3 { background: linear-gradient(135deg, #ff9cb4, #f47eab); }
+  .p4 { background: linear-gradient(135deg, #f47eab, #c45882); }
+  .p5 { background: linear-gradient(135deg, #ffcfd8, #ff9cb4); }
+  .p6 { background: linear-gradient(135deg, #ffa6ca, #f47eab); }
+  .product-info { padding: 16px; }
+  .product-info h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .product-info .maker { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+  .product-info .price { font-size: 1rem; font-weight: 700; color: var(--berry); }
+  .product-info .stars { font-size: 0.75rem; color: #f5a623; }
+
+  /* ── TOOLS SHOP ── */
+  .tools-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .tool-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 22px 18px; text-align: center;
+    border: 1.5px solid rgba(255,166,202,0.25);
+    transition: all .25s; cursor: pointer;
+  }
+  .tool-card:hover {
+    border-color: var(--berry);
+    box-shadow: 0 8px 28px rgba(244,126,171,0.18);
+    transform: translateY(-3px);
+  }
+  .tool-card .icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+  .tool-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .tool-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+  .tool-card .link { font-size: 0.75rem; color: var(--berry); font-weight: 600; }
+  .source-badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 700;
+    padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .amazon { background: #ff9900; color: #fff; }
+  .indie  { background: var(--petal); color: var(--ink); }
+
+  /* ── CREATORS ── */
+  .creators-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .creator-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 28px 20px; text-align: center;
+    border: 1.5px solid rgba(255,166,202,0.25);
+    transition: all .25s; cursor: pointer; position: relative;
+  }
+  .creator-card:hover {
+    border-color: var(--berry);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(244,126,171,0.2);
+  }
+  .creator-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin: 0 auto 14px;
+    border: 3px solid var(--petal);
+  }
+  .a1 { background: linear-gradient(135deg, var(--blush), var(--petal)); }
+  .a2 { background: linear-gradient(135deg, var(--petal), var(--rose)); }
+  .a3 { background: linear-gradient(135deg, var(--rose), var(--berry)); }
+  .a4 { background: linear-gradient(135deg, var(--blush), var(--rose)); }
+  .creator-card h4 {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 4px;
+  }
+  .creator-card .handle { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+  .creator-card .followers { font-size: 0.82rem; font-weight: 700; color: var(--berry); margin-bottom: 14px; }
+  .featured-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: linear-gradient(135deg, var(--rose), var(--berry));
+    color: #fff; font-size: 0.68rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .follow-btn {
+    background: transparent; border: 1.5px solid var(--berry);
+    color: var(--berry); border-radius: 50px;
+    padding: 7px 20px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .follow-btn:hover { background: var(--berry); color: #fff; }
+
+  /* ── COMMUNITY ── */
+  .community-wrap {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
+  }
+  @media(max-width:800px){ .community-wrap { grid-template-columns: 1fr; } }
+  .feed { display: flex; flex-direction: column; gap: 16px; }
+  .post {
+    background: var(--white); border-radius: var(--radius);
+    padding: 22px;
+    border: 1px solid rgba(255,166,202,0.2);
+    transition: box-shadow .2s;
+  }
+  .post:hover { box-shadow: 0 6px 22px rgba(244,126,171,0.14); }
+  .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .post-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--petal), var(--berry));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .post-meta strong { display: block; font-size: 0.88rem; font-weight: 600; }
+  .post-meta span { font-size: 0.75rem; color: var(--muted); }
+  .post-text { font-size: 0.88rem; line-height: 1.65; color: var(--ink); margin-bottom: 12px; }
+  .post-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.73rem; font-weight: 600;
+    background: var(--blush); color: var(--deep);
+    padding: 3px 10px; border-radius: 50px;
+  }
+  .post-actions { display: flex; gap: 16px; margin-top: 12px; }
+  .action-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.8rem; color: var(--muted); font-weight: 500;
+    display: flex; align-items: center; gap: 5px; transition: color .2s;
+  }
+  .action-btn:hover { color: var(--berry); }
+
+  .sidebar-widget {
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 24px;
+    border: 1px solid rgba(255,166,202,0.2);
+    margin-bottom: 20px;
+  }
+  .sidebar-widget h4 {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 800;
+    margin-bottom: 16px; color: var(--ink);
+  }
+  .trending-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--blush);
+    font-size: 0.83rem; cursor: pointer; transition: color .2s;
+  }
+  .trending-item:last-child { border-bottom: none; }
+  .trending-item:hover { color: var(--berry); }
+  .trend-num { font-weight: 800; color: var(--berry); min-width: 22px; font-size: 0.9rem; }
+
+  /* ── SELL CTA ── */
+  .sell-banner {
+    background: linear-gradient(135deg, var(--blush), var(--petal));
+    border-radius: var(--radius-lg);
+    padding: 50px 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    flex-wrap: wrap;
+  }
+  .sell-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .sell-banner p { font-size: 0.95rem; color: var(--muted); max-width: 440px; }
+  .sell-btn {
+    background: var(--berry); color: #fff; border: none;
+    border-radius: 50px; padding: 14px 36px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(244,126,171,0.35);
+    transition: all .2s; white-space: nowrap;
+  }
+  .sell-btn:hover { background: var(--deep); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.7);
+    padding: 60px 40px 30px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    margin-bottom: 40px;
+  }
+  @media(max-width:800px){ .footer-inner { grid-template-columns: 1fr 1fr; } }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; font-style: italic;
+    color: var(--petal); margin-bottom: 12px;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+  footer h5 {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #fff; margin-bottom: 14px;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 8px; }
+  footer ul li a {
+    font-size: 0.83rem; color: rgba(255,255,255,0.55);
+    text-decoration: none; transition: color .2s;
+  }
+  footer ul li a:hover { color: var(--petal); }
+  .footer-bottom {
+    max-width: 1300px; margin: 0 auto;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom span { color: rgba(255,255,255,0.4); }
+
+  /* ── DIVIDERS ── */
+  .section-divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--petal), transparent);
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  /* ── FULL WIDTH SECTIONS ── */
+  .full-section { padding: 80px 40px; }
+  .full-inner { max-width: 1300px; margin: 0 auto; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--petal); border-radius: 3px; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { animation: fadeUp .6s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section, .full-section { padding: 60px 20px; }
+    .hero { padding: 40px 20px 60px; }
+    .ai-upload, .sell-banner { padding: 36px 24px; }
+    .measure-demo { padding: 28px 20px; }
+    footer { padding: 50px 20px 24px; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Loop<span>sy</span></div>
+  <div class="nav-links">
+    <a href="#tutorials">Tutorials</a>
+    <a href="#tools">Tools</a>
+    <a href="#patterns">Patterns</a>
+    <a href="#marketplace">Shop</a>
+    <a href="#community">Community</a>
+    <a href="#creators">Creators</a>
+  </div>
+  <button class="nav-cta">Start Free</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+  <div class="hero-inner fade-in">
+    <div class="hero-eyebrow">✦ For Makers, Dreamers & Creators</div>
+    <h1 class="hero-title">
+      Your World,<em>Stitched Together</em>
+    </h1>
+    <p class="hero-sub">Discover tutorials, shop tools, sell your creations, and connect with a global crochet community — all in one beautiful place.</p>
+
+    <div class="search-wrap">
+      <input type="text" placeholder="Search patterns, tutorials, creators…" />
+      <button class="search-btn">🔍 Search</button>
+    </div>
+    <div class="search-filters">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">Tutorials</button>
+      <button class="filter-pill">Patterns</button>
+      <button class="filter-pill">Tools</button>
+      <button class="filter-pill">Creators</button>
+      <button class="filter-pill">For Sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES OVERVIEW -->
+<section>
+  <div class="sec-label">✦ Everything You Need</div>
+  <h2 class="sec-title">One platform for <span>every crocheter</span></h2>
+  <div class="card-grid card-grid-4">
+    <div class="card">
+      <div class="card-icon">🎥</div>
+      <h3>Video Tutorials</h3>
+      <p>Curated YouTube tutorials sorted by skill level, stitch type, and project style.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <h3>Smart Patterns</h3>
+      <p>Written tutorials with adjustable measurements and instant unit conversion.</p>
+      <div class="card-badge">New</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪄</div>
+      <h3>AI Pattern Finder</h3>
+      <p>Upload a photo of any crochet item and get a matched or generated pattern instantly.</p>
+      <div class="card-badge">AI</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛒</div>
+      <h3>Tools & Supplies</h3>
+      <p>Shop hooks, yarn, and accessories from Amazon, indie sellers, and craft brands.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧶</div>
+      <h3>Marketplace</h3>
+      <p>Buy unique handmade pieces or list your own creations to a global audience.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <h3>Community</h3>
+      <p>Join stitch-alongs, share WIPs, and get feedback from crocheters worldwide.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h3>Creator Boost</h3>
+      <p>Popular crochet creators get featured placement and brand collaboration tools.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👗</div>
+      <h3>Fashion Hub</h3>
+      <p>Trend-forward crochet fashion, styling guides, and seasonal lookbooks.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VIDEO TUTORIALS -->
+<section id="tutorials">
+  <div class="sec-label">✦ Watch & Learn</div>
+  <h2 class="sec-title">Trending <span>tutorials</span></h2>
+  <div class="tutorial-row">
+    <div class="tut-card">
+      <div class="tut-thumb" style="background: linear-gradient(135deg,#ffcfd8,#f47eab)">
+        <div class="play-btn">▶️</div>
+        <div class="tut-level">Beginner</div>
+      </div>
+      <div class="tut-body">
+        <h4>Granny Square Tote Bag</h4>
+        <div class="tut-meta">
+          <span>👁 128k views</span>
+          <span>⏱ 34 min</span>
+          <span>⭐ 4.9</span>
+        </div>
+      </div>
+    </div>
+    <div class="tut-card">
+      <div class="tut-thumb" style="background: linear-gradient(135deg,#ffa6ca,#c45882)">
+        <div class="play-btn">▶️</div>
+        <div class="tut-level">Intermediate</div>
+      </div>
+      <div class="tut-body">
+        <h4>Crochet Crop Top — Summer Edition</h4>
+        <div class="tut-meta">
+          <span>👁 87k views</span>
+          <span>⏱ 52 min</span>
+          <span>⭐ 4.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="tut-card">
+      <div class="tut-thumb" style="background: linear-gradient(135deg,#ff9cb4,#ffa6ca)">
+        <div class="play-btn">▶️</div>
+        <div class="tut-level">Advanced</div>
+      </div>
+      <div class="tut-body">
+        <h4>Tunisian Entrelac Blanket</h4>
+        <div class="tut-meta">
+          <span>👁 43k views</span>
+          <span>⏱ 1h 12m</span>
+          <span>⭐ 5.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- WRITTEN PATTERNS (adjustable) -->
+<section id="patterns">
+  <div class="sec-label">✦ Interactive Patterns</div>
+  <h2 class="sec-title">Adjust to your <span>perfect fit</span></h2>
+  <div class="measure-demo">
+    <div class="measure-controls">
+      <h3>Crochet Beanie Pattern</h3>
+      <div class="unit-toggle">
+        <button class="unit-btn active" onclick="setUnit('cm', this)">cm</button>
+        <button class="unit-btn" onclick="setUnit('in', this)">inches</button>
+      </div>
+      <div class="control-row">
+        <label>Head Circumference</label>
+        <input type="range" min="48" max="62" value="56" id="circ" oninput="updatePattern()"/>
+        <span class="val" id="circVal">56 cm</span>
+      </div>
+      <div class="control-row">
+        <label>Hat Height</label>
+        <input type="range" min="18" max="28" value="22" id="height" oninput="updatePattern()"/>
+        <span class="val" id="heightVal">22 cm</span>
+      </div>
+      <div class="control-row">
+        <label>Yarn Weight</label>
+        <input type="range" min="1" max="5" value="3" id="yarn" oninput="updatePattern()"/>
+        <span class="val" id="yarnVal">DK</span>
+      </div>
+      <div class="control-row">
+        <label>Gauge (sts / 10cm)</label>
+        <input type="range" min="12" max="22" value="16" id="gauge" oninput="updatePattern()"/>
+        <span class="val" id="gaugeVal">16 sts</span>
+      </div>
+    </div>
+    <div class="pattern-preview" id="patternOutput">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AI FEATURE -->
+<div class="full-section" id="ai">
+  <div class="full-inner">
+    <div class="ai-upload">
+      <div>
+        <h3>📸 Snap It. Stitch It.<br/>AI Pattern Generator</h3>
+        <p>Upload any photo of a crochet item — from Instagram, a runway, or your own closet — and our AI will analyze the stitch patterns and generate a full written tutorial tailored to your skill level and measurements.</p>
+        <div class="upload-zone">
+          <div class="icon">⬆️</div>
+          <strong>Drop your photo here</strong>
+          <p>PNG, JPG or WEBP • Max 10MB</p>
+        </div>
+      </div>
+      <div class="ai-steps">
+        <div style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:800; margin-bottom:16px;">How it works</div>
+        <div class="ai-step">
+          <div class="ai-step-num">1</div>
+          <div class="ai-step-text">
+            <strong>Upload your inspiration</strong>
+            <span>Any photo of a crocheted piece</span>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">2</div>
+          <div class="ai-step-text">
+            <strong>AI identifies stitches & structure</strong>
+            <span>Pattern recognition powered by ML</span>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">3</div>
+          <div class="ai-step-text">
+            <strong>Get a full written pattern</strong>
+            <span>With your measurements & yarn weight</span>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-num">4</div>
+          <div class="ai-step-text">
+            <strong>Save, share, or sell the pattern</strong>
+            <span>Export as PDF or publish to the community</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS SHOP -->
+<section id="tools">
+  <div class="sec-label">✦ Everything You Need</div>
+  <h2 class="sec-title">Tools & <span>supplies</span></h2>
+  <div class="tools-row">
+    <div class="tool-card">
+      <span class="source-badge amazon">Amazon</span>
+      <span class="icon">🪝</span>
+      <h4>Ergonomic Hook Set</h4>
+      <p>2mm–12mm, rubber grip handles</p>
+      <div class="link">Shop Now →</div>
+    </div>
+    <div class="tool-card">
+      <span class="source-badge indie">Indie</span>
+      <span class="icon">🧶</span>
+      <h4>Merino Wool Yarn</h4>
+      <p>Hand-dyed, 200m skeins</p>
+      <div class="link">Shop Now →</div>
+    </div>
+    <div class="tool-card">
+      <span class="source-badge amazon">Amazon</span>
+      <span class="icon">📏</span>
+      <h4>Stitch Markers Set</h4>
+      <p>50-piece, locking & open ring</p>
+      <div class="link">Shop Now →</div>
+    </div>
+    <div class="tool-card">
+      <span class="source-badge indie">Indie</span>
+      <span class="icon">🪢</span>
+      <h4>Cottagecore Yarn Bundle</h4>
+      <p>6 pastel shades, cotton blend</p>
+      <div class="link">Shop Now →</div>
+    </div>
+    <div class="tool-card">
+      <span class="source-badge amazon">Amazon</span>
+      <span class="icon">📦</span>
+      <h4>Project Bag Organizer</h4>
+      <p>Transparent pockets, zipper top</p>
+      <div class="link">Shop Now →</div>
+    </div>
+    <div class="tool-card">
+      <span class="source-badge indie">Indie</span>
+      <span class="icon">📖</span>
+      <h4>Pattern Binder Kit</h4>
+      <p>Printable templates + binder set</p>
+      <div class="link">Shop Now →</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MARKETPLACE -->
+<section id="marketplace">
+  <div class="sec-label">✦ Handmade with Love</div>
+  <h2 class="sec-title">Shop the <span>marketplace</span></h2>
+  <div class="market-grid">
+    <div class="product-card">
+      <div class="product-img p1">🧣</div>
+      <div class="product-info">
+        <h4>Boho Fringe Scarf</h4>
+        <div class="maker">by @woolenrose</div>
+        <div class="stars">★★★★★</div>
+        <div class="price">AED 65</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p2">👒</div>
+      <div class="product-info">
+        <h4>Sun Hat — Natural Raffia</h4>
+        <div class="maker">by @stitchgarden</div>
+        <div class="stars">★★★★☆</div>
+        <div class="price">AED 90</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p3">👜</div>
+      <div class="product-info">
+        <h4>Mini Market Bag</h4>
+        <div class="maker">by @loopycraft</div>
+        <div class="stars">★★★★★</div>
+        <div class="price">AED 48</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p4">🧸</div>
+      <div class="product-info">
+        <h4>Amigurumi Bear — Custom</h4>
+        <div class="maker">by @yarnfairy</div>
+        <div class="stars">★★★★★</div>
+        <div class="price">AED 120</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p5">🎀</div>
+      <div class="product-info">
+        <h4>Crochet Hair Bow Set</h4>
+        <div class="maker">by @ribbonloops</div>
+        <div class="stars">★★★★☆</div>
+        <div class="price">AED 35</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p6">🧤</div>
+      <div class="product-info">
+        <h4>Fingerless Mitts</h4>
+        <div class="maker">by @alpacadream</div>
+        <div class="stars">★★★★★</div>
+        <div class="price">AED 55</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELL BANNER -->
+<section>
+  <div class="sell-banner">
+    <div>
+      <h3>Ready to sell your creations? 🧶</h3>
+      <p>Join thousands of makers earning from their craft. List your items for free — we only take a small commission when you sell.</p>
+    </div>
+    <button class="sell-btn">Start Selling Today</button>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="sec-label">✦ Join the Conversation</div>
+  <h2 class="sec-title">The <span>community</span></h2>
+  <div class="community-wrap">
+    <div class="feed">
+      <div class="post">
+        <div class="post-header">
+          <div class="post-avatar">🌸</div>
+          <div class="post-meta">
+            <strong>@stitchgarden</strong>
+            <span>2 hours ago</span>
+          </div>
+        </div>
+        <div class="post-text">Finally finished my first granny square blanket! 🎉 It took me 3 months but I am SO proud. Used Paintbox Simply DK in dusty rose and off-white. The texture is incredible. Would love feedback before I list it in the marketplace!</div>
+        <div class="post-tags">
+          <span class="tag">#grannysquare</span>
+          <span class="tag">#blanket</span>
+          <span class="tag">#firstproject</span>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn">❤️ 142</button>
+          <button class="action-btn">💬 38 comments</button>
+          <button class="action-btn">🔗 Share</button>
+        </div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,var(--rose),var(--berry))">✨</div>
+          <div class="post-meta">
+            <strong>@loopqueen.crochet</strong>
+            <span>5 hours ago</span>
+          </div>
+        </div>
+        <div class="post-text">Stitch-along starting TOMORROW for the ribbed cardigan pattern! We'll do sleeves first. Join the channel — link in bio. Beginners welcome, I'll go slow and answer every question 💕</div>
+        <div class="post-tags">
+          <span class="tag">#stitchalong</span>
+          <span class="tag">#cardigan</span>
+          <span class="tag">#crochetfashion</span>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn">❤️ 89</button>
+          <button class="action-btn">💬 21 comments</button>
+          <button class="action-btn">🔗 Share</button>
+        </div>
+      </div>
+      <div class="post">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,var(--blush),var(--petal))">🎀</div>
+          <div class="post-meta">
+            <strong>@yarnfairy</strong>
+            <span>Yesterday</span>
+          </div>
+        </div>
+        <div class="post-text">Used the AI Pattern Finder feature to recreate a dress I saw on Pinterest and honestly?? The result was SO accurate. It identified the shell stitch border all the way down. Absolute game-changer for fashion crochet 🪄</div>
+        <div class="post-tags">
+          <span class="tag">#aipattern</span>
+          <span class="tag">#crochetdress</span>
+          <span class="tag">#fashion</span>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn">❤️ 204</button>
+          <button class="action-btn">💬 56 comments</button>
+          <button class="action-btn">🔗 Share</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sidebar-widget">
+        <h4>🔥 Trending Tags</h4>
+        <div class="trending-item"><span class="trend-num">1</span>#grannysquare</div>
+        <div class="trending-item"><span class="trend-num">2</span>#crochetfashion</div>
+        <div class="trending-item"><span class="trend-num">3</span>#aipattern</div>
+        <div class="trending-item"><span class="trend-num">4</span>#stitchalong</div>
+        <div class="trending-item"><span class="trend-num">5</span>#amigurumi</div>
+        <div class="trending-item"><span class="trend-num">6</span>#tunisian</div>
+      </div>
+      <div class="sidebar-widget">
+        <h4>📅 Upcoming Events</h4>
+        <div style="font-size:0.83rem; line-height:1.8; color:var(--muted);">
+          <div><strong style="color:var(--ink)">Mar 22</strong> — Spring Stitch-Along Kickoff</div>
+          <div><strong style="color:var(--ink)">Mar 28</strong> — Amigurumi Workshop</div>
+          <div><strong style="color:var(--ink)">Apr 5</strong>  — Yarn Haul Livestream</div>
+          <div><strong style="color:var(--ink)">Apr 12</strong> — Fashion Crochet Challenge</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CREATOR BOOST -->
+<section id="creators">
+  <div class="sec-label">✦ Creator Boost Program</div>
+  <h2 class="sec-title">Featured <span>creators</span></h2>
+  <div class="creators-grid">
+    <div class="creator-card">
+      <div class="featured-badge">⭐ Featured</div>
+      <div class="creator-avatar a1">🌸</div>
+      <h4>Rosa Woolcraft</h4>
+      <div class="handle">@rosawoolcraft</div>
+      <div class="followers">142k followers</div>
+      <button class="follow-btn">+ Follow</button>
+    </div>
+    <div class="creator-card">
+      <div class="featured-badge">⭐ Featured</div>
+      <div class="creator-avatar a2">🎀</div>
+      <h4>Lily Loops</h4>
+      <div class="handle">@lilyloops.co</div>
+      <div class="followers">89k followers</div>
+      <button class="follow-btn">+ Follow</button>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar a3">✨</div>
+      <h4>Crochet by Nour</h4>
+      <div class="handle">@crochetnour</div>
+      <div class="followers">61k followers</div>
+      <button class="follow-btn">+ Follow</button>
+    </div>
+    <div class="creator-card">
+      <div class="creator-avatar a4">🪡</div>
+      <h4>The Yarn Diary</h4>
+      <div class="handle">@yarndiary</div>
+      <div class="followers">38k followers</div>
+      <button class="follow-btn">+ Follow</button>
+    </div>
+  </div>
+  <div style="margin-top:32px; padding:28px; background:linear-gradient(135deg,var(--blush),var(--petal)); border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+    <div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:800; margin-bottom:6px;">Are you a crochet content creator?</div>
+      <div style="font-size:0.88rem; color:var(--muted);">Apply for the Creator Boost program — get featured, earn commissions, and connect with brands.</div>
+    </div>
+    <button class="sell-btn">Apply Now →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Loopsy</div>
+      <p>The beautiful home for every crocheter — from first-timers to fashion-forward makers and content creators.</p>
+    </div>
+    <div>
+      <h5>Discover</h5>
+      <ul>
+        <li><a href="#">Video Tutorials</a></li>
+        <li><a href="#">Written Patterns</a></li>
+        <li><a href="#">AI Pattern Finder</a></li>
+        <li><a href="#">Fashion Hub</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">Marketplace</a></li>
+        <li><a href="#">Tools & Supplies</a></li>
+        <li><a href="#">Sell Your Work</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Community</h5>
+      <ul>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Stitch-Alongs</a></li>
+        <li><a href="#">Creator Boost</a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Loopsy. Made with 🧶 and love.</span>
+    <span>Privacy · Terms · Cookies</span>
+  </div>
+</footer>
+
+<script>
+  // Filter pills toggle
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Pattern measurement logic
+  let unit = 'cm';
+  const yarnWeights = ['Lace','Fingering','Sport','DK','Worsted'];
+
+  function setUnit(u, el) {
+    unit = u;
+    document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    updatePattern();
+  }
+
+  function convert(val) {
+    return unit === 'in' ? (val / 2.54).toFixed(1) : val;
+  }
+
+  function updatePattern() {
+    const circ   = parseInt(document.getElementById('circ').value);
+    const height = parseInt(document.getElementById('height').value);
+    const yarnI  = parseInt(document.getElementById('yarn').value) - 1;
+    const gauge  = parseInt(document.getElementById('gauge').value);
+
+    document.getElementById('circVal').textContent   = `${convert(circ)} ${unit}`;
+    document.getElementById('heightVal').textContent = `${convert(height)} ${unit}`;
+    document.getElementById('yarnVal').textContent   = yarnWeights[yarnI];
+    document.getElementById('gaugeVal').textContent  = `${gauge} sts`;
+
+    const castOn = Math.round((circ / 10) * gauge);
+    const rows   = Math.round((height / 10) * gauge * 0.85);
+    const dec    = Math.round(castOn / 6);
+    const u      = unit;
+
+    document.getElementById('patternOutput').innerHTML = `
+      <h4>🧶 Crochet Beanie Pattern</h4>
+      <p><strong>Materials:</strong> ${yarnWeights[yarnI]} weight yarn · Size ${gauge > 18 ? '3.5' : gauge > 14 ? '4.5' : '5.5'}mm hook · Stitch markers</p>
+      <br/>
+      <p><span class="stitch">Magic Ring:</span> Chain 4, slip stitch to form ring.</p>
+      <p><span class="stitch">Round 1:</span> Work <span class="measure">${dec} sc</span> into ring. (<span class="measure">${dec} sts</span>)</p>
+      <p><span class="stitch">Round 2:</span> 2 sc in each st. (<span class="measure">${dec * 2} sts</span>)</p>
+      <p><span class="stitch">Rounds 3–${Math.round(rows * 0.35)}:</span> Inc evenly until you have <span class="measure">${castOn} sts</span>.</p>
+      <p><span class="stitch">Rounds ${Math.round(rows * 0.35)}–${rows}:</span> Work even (no inc/dec) for <span class="measure">${convert(height - 4)} ${u}</span>.</p>
+      <p><span class="stitch">Brim:</span> Work <span class="measure">${convert(4)} ${u}</span> of ribbing (ch1, sc in BLO) for a folded brim.</p>
+      <br/>
+      <p style="font-size:0.8rem; color:var(--muted)">Head circ: <strong>${convert(circ)} ${u}</strong> · Height: <strong>${convert(height)} ${u}</strong> · Gauge: <strong>${gauge} sts/10cm</strong></p>
+    `;
+  }
+
+  updatePattern();
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp .6s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .tut-card, .product-card, .creator-card, .tool-card, .post').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
